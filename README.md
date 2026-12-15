@@ -23,6 +23,7 @@ Current projects and experiments:
 - `images/clerice_g1/demo1_manipulation`
 - `images/clerice_h1/demo1_whole_body_control`
 - `images/clerice_b1/sas_unitree_b1z1_jazzy`
+- `images/clerice_formation_control/pose_consensus_b1z1_h1`
 
 Each Dockerfile above is a placeholder (`FROM ubuntu:24.04`) — replace its
 contents with the experiment's actual base image definition. A project can
