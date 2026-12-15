@@ -20,7 +20,7 @@ images/<project_name>/<experiment_name>/Dockerfile       base image for that exp
 Current projects and experiments:
 
 - `images/robot_laser_cutting/demo1_drawing_task`
-- `images/clerice_g1/demo1_manipulation`
+- `images/clerice_g1/sas_unitree_g1_jazzy`
 - `images/clerice_h1/demo1_whole_body_control`
 - `images/clerice_b1/sas_unitree_b1z1_jazzy`
 
