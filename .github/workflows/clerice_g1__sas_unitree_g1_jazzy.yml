@@ -1,4 +1,4 @@
-# Workflow for the images/clerice_g1/demo1_manipulation image.
+# Workflow for the images/clerice_g1/sas_unitree_g1_jazzy image.
 #
 # Generated from .github/workflow-templates/build-and-publish.yml — see that
 # file's header if you're adding a workflow for a new project/experiment,
@@ -6,7 +6,7 @@
 #
 # WHY IT'S SHAPED THIS WAY
 #   - The `paths:` filters on both triggers mean this workflow only runs
-#     when files under images/clerice_g1/demo1_manipulation/
+#     when files under images/clerice_g1/sas_unitree_g1_jazzy/
 #     change, so a PR touching a different project or a different
 #     experiment within the same project never rebuilds this one.
 #   - `push: false` on pull_request builds the image to validate the
@@ -18,17 +18,17 @@
 #     DD_MM_YYYY_HH_MM_SS timestamp tag.
 #     https://github.com/Adorno-Lab/development-guidelines/tree/main/3-docker-standards
 
-name: Build and publish clerice_g1/demo1_manipulation
+name: Build and publish clerice_g1/sas_unitree_g1_jazzy
 
 on:
   pull_request:
     branches: ['main']
     paths:
-      - 'images/clerice_g1/demo1_manipulation/**'
+      - 'images/clerice_g1/sas_unitree_g1_jazzy/**'
   push:
     branches: ['main']
     paths:
-      - 'images/clerice_g1/demo1_manipulation/**'
+      - 'images/clerice_g1/sas_unitree_g1_jazzy/**'
   workflow_dispatch:
 
 concurrency:
@@ -39,10 +39,10 @@ env:
   REGISTRY: ghcr.io
   # Nested path keeps the project/experiment grouping visible in GHCR.
   # Keep the adorno-lab namespace.
-  IMAGE_NAME: adorno-lab/clerice_g1/demo1_manipulation
+  IMAGE_NAME: adorno-lab/clerice_g1/sas_unitree_g1_jazzy
   BUILDX_NO_DEFAULT_ATTESTATIONS: 1 # https://github.com/orgs/community/discussions/45969
-  DOCKERFILE_CONTEXT: "images/clerice_g1/demo1_manipulation"
-  DOCKERFILE_PATH: "images/clerice_g1/demo1_manipulation/Dockerfile"
+  DOCKERFILE_CONTEXT: "images/clerice_g1/sas_unitree_g1_jazzy"
+  DOCKERFILE_PATH: "images/clerice_g1/sas_unitree_g1_jazzy/Dockerfile"
   DOCKERFILE_TAG: "latest"
   # true on push-to-main and workflow_dispatch; false on pull_request.
   SHOULD_PUBLISH: ${{ github.event_name != 'pull_request' }}
@@ -62,9 +62,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: [amd64]
-        # To also build for arm64, use the line below instead:
-        # arch: [amd64, arm64]
+        # amd64 for the desktop computer and arm64 for the onboard computer of the G1.
+        arch: [amd64, arm64]
     # ubuntu-24.04-arm is GitHub's hosted Arm64 runner label; nothing else
     # here needs to change when arm64 is added to the matrix above.
     runs-on: ${{ matrix.arch == 'amd64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
@@ -130,15 +129,15 @@ jobs:
         - name: Create and push manifest for ${{ env.DOCKERFILE_TAG }}
           run: |
             docker manifest create ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DOCKERFILE_TAG }} \
-              --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DOCKERFILE_TAG }}_amd64 #\
-              # --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DOCKERFILE_TAG }}_arm64
+              --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DOCKERFILE_TAG }}_amd64 \
+              --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DOCKERFILE_TAG }}_arm64
 
             docker manifest push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DOCKERFILE_TAG }}
 
         - name: Create and push manifest for ${{ env.DATE_TAG }}
           run: |
             docker manifest create ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DATE_TAG }} \
-              --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DATE_TAG }}_amd64 #\
-              # --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DATE_TAG }}_arm64
+              --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DATE_TAG }}_amd64 \
+              --amend ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DATE_TAG }}_arm64
 
             docker manifest push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DATE_TAG }}
