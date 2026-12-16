@@ -79,7 +79,7 @@ RUN cd ~/git/ && \
 
 ########################################################################################################
 # Install the Unitree SDK 2 and unitree_drivers (used by the H1 driver). The SDK goes first: unitree_drivers links to
-# it. The SDK is pinned to the commit used by the submodule of sas_robot_driver_unitree_h1.
+# it. The SDK is pinned to the commit used by sas_robot_driver_unitree_h1 (UNITREE_SDK2_COMMIT in its Dockerfile).
 RUN cd ~/git/ && \
     git clone https://github.com/unitreerobotics/unitree_sdk2.git && \
     cd ~/git/unitree_sdk2/ && \
@@ -123,15 +123,9 @@ RUN cd ~/git/ && \
           /app/software/ROS2/ros2_ws/src/
 
 ########################################################################################################
-# Driver of the H1, without its submodules (the Unitree SDK 2 and unitree_drivers are installed above, and sas_tools
-# is cloned above). Its CMakeLists.txt compiles the sources of sas_tools from submodules/sas_tools, so that path is a
-# symbolic link to the sas_tools of the workspace. colcon does not look for packages inside another package, so the
-# workspace still has a single sas_tools and a single sas_legged_msgs.
+# Driver of the H1 (it uses the Unitree SDK 2 and unitree_drivers installed above, and the sas_tools cloned above)
 RUN cd /app/software/ROS2/ros2_ws/src && \
-    git clone https://github.com/Adorno-Lab/sas_robot_driver_unitree_h1.git && \
-    cd sas_robot_driver_unitree_h1 && \
-    rmdir submodules/sas_tools && \
-    ln -s /app/software/ROS2/ros2_ws/src/sas_tools submodules/sas_tools
+    git clone https://github.com/Adorno-Lab/sas_robot_driver_unitree_h1.git
 
 
 
