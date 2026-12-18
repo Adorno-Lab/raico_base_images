@@ -49,3 +49,4 @@ RUN cd /app/software/ROS2/ros2_ws/ && \
 
 RUN echo "source /etc/bash_env" >> ~/.bashrc
 ```
+
